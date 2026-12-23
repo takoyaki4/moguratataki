@@ -1,0 +1,270 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>モグラたたきゲーム</title>
+
+    <!-- CSSファイルの読み込み -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- PWA設定 -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#87CEEB">
+</head>
+
+<body>
+
+    <!-- =========================
+         スタート画面
+    ========================== -->
+    <section id="start-screen" class="screen">
+
+        <div class="start-content">
+
+            <h1>もぐらたたき</h1>
+
+            <p class="game-description">
+                12個の穴からランダムで出てくるモグラを<br>
+                クリックしてたたこう！<br>
+                制限時間は30秒<!DOCTYPE html>
+                <html lang="en">
+                <head>
+                    <meta charset="UTF-8">
+                    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                    <title>Document</title>
+                </head>
+                <body>
+                    
+                </body>
+                </html>
+            </p>
+
+            <button id="start-button" class="start-button">
+                START
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         カウントダウン画面
+    ========================== -->
+    <section id="countdown-screen" class="screen hidden">
+
+        <div id="countdown-number">
+            3
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         ゲーム画面
+    ========================== -->
+    <section id="game-screen" class="screen hidden">
+
+        <!-- スコア・時間・コンボ -->
+        <div class="game-info">
+
+            <div class="info-box">
+                SCORE
+                <span id="score">0</span>
+            </div>
+
+            <div class="info-box">
+                TIME
+                <span id="time">30</span>
+            </div>
+
+            <div class="info-box">
+                COMBO
+                <span id="combo">0</span>
+            </div>
+
+        </div>
+
+
+        <!-- モグラたたきエリア -->
+        <div id="game-area" class="game-area" >
+
+            <!-- 12個の穴 -->
+            <div class="hole" data-index="0">
+                <button class="mole-button" aria-label="モグラをたたく">
+                    <img src="images/mole.png" alt="モグラ" class="mole hidden">
+                </button>
+            </div>
+
+            <div class="hole" data-index="1">
+                <button class="mole-button" aria-label="モグラをたたく">
+                    <img src="images/mole.png" alt="モグラ" class="mole hidden">
+                </button>
+            </div>
+
+            <div class="hole" data-index="2">
+                <button class="mole-button" aria-label="モグラをたたく">
+                    <img src="images/mole.png" alt="モグラ" class="mole hidden">
+                </button>
+            </div>
+
+            <div class="hole" data-index="3">
+                <button class="mole-button" aria-label="モグラをたたく">
+                    <img src="images/mole.png" alt="モグラ" class="mole hidden">
+                </button>
+            </div>
+
+            <div class="hole" data-index="4">
+                <button class="mole-button" aria-label="モグラをたたく">
+                    <img src="images/mole.png" alt="モグラ" class="mole hidden">
+                </button>
+            </div>
+
+            <div class="hole" data-index="5">
+                <button class="mole-button" aria-label="モグラをたたく">
+                    <img src="images/mole.png" alt="モグラ" class="mole hidden">
+                </button>
+            </div>
+
+            <div class="hole" data-index="6">
+                <button class="mole-button" aria-label="モグラをたたく">
+                    <img src="images/mole.png" alt="モグラ" class="mole hidden">
+                </button>
+            </div>
+
+            <div class="hole" data-index="7">
+                <button class="mole-button" aria-label="モグラをたたく">
+                    <img src="images/mole.png" alt="モグラ" class="mole hidden">
+                </button>
+            </div>
+
+            <div class="hole" data-index="8">
+                <button class="mole-button" aria-label="モグラをたたく">
+                    <img src="images/mole.png" alt="モグラ" class="mole hidden">
+                </button>
+            </div>
+
+            <div class="hole" data-index="9">
+                <button class="mole-button" aria-label="モグラをたたく">
+                    <img src="images/mole.png" alt="モグラ" class="mole hidden">
+                </button>
+            </div>
+            
+            <div class="hole" data-index="10">
+                <button class="mole-button" aria-label="モグラをたたく">
+                    <img src="images/mole.png" alt="モグラ" class="mole hidden">
+                </button>
+            </div>
+
+            <div class="hole" data-index="11">
+                <button class="mole-button" aria-label="モグラをたたく">
+                    <img src="images/mole.png" alt="モグラ" class="mole hidden">
+                </button>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         結果画面
+    ========================== -->
+    <section id="result-screen" class="screen hidden">
+
+        <h2>GAME OVER!</h2>
+
+        <div class="result-box">
+
+            <p>最終スコア</p>
+
+            <div id="final-score">
+                0
+            </div>
+
+            <p id="rank">
+                Good!
+            </p>
+
+        </div>
+
+        <!-- プレイヤー名入力 -->
+        <div class="player-input">
+
+            <label for="player-name">
+                プレイヤー名
+            </label>
+
+            <input
+                type="text"
+                id="player-name"
+                placeholder="名前を入力してください"
+                maxlength="10"
+            >
+
+        </div>
+
+        <!-- ランキング登録 -->
+        <button id="ranking-register-button">
+            ランキング登録
+        </button>
+
+        <!-- リトライ -->
+        <button id="retry-button">
+            もう一度遊ぶ
+        </button>
+
+        <!-- スタート画面へ -->
+        <button id="back-button">
+            タイトルへ戻る
+        </button>
+
+    </section>
+
+
+    <!-- =========================
+         ランキング画面
+    ========================== -->
+    <section id="ranking-screen" class="screen hidden">
+
+        <h2>RANKING</h2>
+
+        <div class="ranking-box">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>順位</th>
+                        <th>プレイヤー名</th>
+                        <th>スコア</th>
+                    </tr>
+                </thead>
+
+                <tbody id="ranking-list">
+                    <!-- JavaScriptでランキングを表示 -->
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <button id="ranking-retry-button">
+            もう一度遊ぶ
+        </button>
+
+        <button id="ranking-back-button">
+            タイトルへ戻る
+        </button>
+
+    </section>
+
+
+    <!-- JavaScriptファイルの読み込み -->
+    <script src="script.js"></script>
+
+</body>
+</html>
